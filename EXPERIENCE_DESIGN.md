@@ -7,29 +7,21 @@ Original travel-adventure visual identity, not a copy of Pokémon GO. Blend edit
 ## User journey
 1. Public landing page: explain the destination, three crafts, nature and visit styles. Accessible before the visitor arrives. Primary CTA: choose your journey; secondary: discover crafts.
 2. EN/VI switch at all times. Keep selection throughout the session.
-3. Persona choice: Sightseer (photographs, scenic route, brief stories) or Hands-on Explorer (small craft trials and local interaction). Explain choices neutrally; either can switch.
-4. Original village map: illustrative river, palm forest and craft landmarks; equivalent accessible list. No turn-by-turn directions or exact location claims. Missions visibly mark available, complete, or planned.
-5. Mission detail: what to discover, short story, consent and safety guidance, multilingual instructions, optional quiz/observation, explicit demo check-in.
+3. At the proposed bicycle start, choose Sightseer or Craft Explorer. Confirm the illustrated choice and switch at any time without losing progress.
+4. Use the interactive 3D village map with a 2D fallback and rerouting. Include an illustrative river, palm forest and craft landmarks; equivalent accessible list. No turn-by-turn directions or exact location claims. Missions visibly mark available, complete, or closed.
+5. Mission detail: what to discover, short story, consent and safety guidance, multilingual instructions, activity confirmation, learning check, daily station QR verification.
 6. Reward: original digital woven-fan, net-pattern, basket-boat or palm-leaf token. Show story and earned XP. Do not imply a physical free gift.
 7. Passport: earned items, progress across all missions, itinerary, optional share. Keep progress after refresh.
 8. Craft and product showcase: local techniques, illustrative items and how a visitor could support consenting artisans. No checkout, invented prices, or simulated charges.
-9. Completion: show earned items and share destination/itinerary, with reset demo control. Copy-to-clipboard fallback.
+9. Completion: show earned items and share destination/itinerary, with confirmed journey reset. Copy-to-clipboard fallback.
 
-## Example mission set
-All activities are hypothetical until residents and site managers approve them.
-| ID | Theme | Sightseer path | Hands-on path | Reward |
-|---|---|---|---|---|
-| nets | Fishing net making | Observe colourful nets and discover their purpose | Try a simple knot with an artisan's permission | Net Pattern |
-| mats | Sedge weaving | Observe woven products and identify a pattern | Try a short weaving step under supervision | Woven Fan |
-| boats | Basket boat making | Discover the bamboo structure and traditional craft | Observe a demonstration; try a safe prepared sample only if invited | Basket Boat |
-| palms | Nipa palm ecosystem | Learn how the forest supports local livelihoods | Answer a short ecological observation question on an approved trail | Palm Leaf |
-
-Every mission can be viewed in either mode; mode changes suggested route and instructions, not access. An optical/photo challenge never requires uploading a person’s image; consent is essential before photographing residents. Do not incentivise trespass or risky water activities. Provide an alternative educational path for visitors unable to participate physically.
+## Self-guided missions
+See the [complete matrix](AGENTS.md#4-self-guided-tour-and-tourist-personas) for all eight bilingual activities. Every stop is open to every persona. All hands-on activities require permission and supervision. Each mission includes a screen-based alternative. An optical/photo challenge never requires uploading a person’s image; consent is essential before photographing residents. Do not incentivise trespass or risky water activities. Provide an alternative educational path for visitors unable to participate physically.
 
 ## Interaction principles
 - Map selection opens a mission card; no reliance on map gesture.
 - Earn 100 XP once per mission, regardless of mode; four distinct tokens = 400 XP.
 - No streaks, timers, leaderboards or pressure. Keep the goal learning and respect.
-- Explicit button: “Simulate check-in” / “Mô phỏng điểm danh”. It is an actual demonstration control, not a claim of connection to a government code.
+- Scan the station QR or type its code after learning. Station QR codes are independent of government signs.
 - Reward and completion feedback should be brief, dismissible and keyboard accessible.
-- Community-side technology: none required in the demo. Future content maintenance could be handled by a consenting local coordinator.
+- A coordinator pairs each read-only display and verifies one-time reward claims. The proposed keychain needs local approval and stock.
