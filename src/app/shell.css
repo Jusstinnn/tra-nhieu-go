@@ -1,0 +1,5 @@
+@import "tailwindcss";
+body { margin: 0; font-family: system-ui, sans-serif; color: #193e32; background: #f5f0e5; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1rem; border-bottom: 1px solid #819b71; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+a { color: inherit; } .brand { font-weight: 700; } main { max-width: 64rem; margin: auto; padding: 2rem 1rem; } :focus-visible { outline: 3px solid #b96543; outline-offset: 3px; }
