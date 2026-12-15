@@ -1,3 +1,5 @@
+> Historical scaffold instructions. Use [AGENTS.md](../AGENTS.md) for current responsibilities, the two playable personas and eight activities. The original workflow and two-style examples below are retained for reference only.
+
 # Person 2 — Interactive map, cultural missions and gameplay
 **Tra Nhieu GO | Prototype workstream 2 of 3**
 

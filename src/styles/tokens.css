@@ -1,1 +1,10 @@
-:root { --color-forest: #193e32; --color-palm: #819b71; --color-gold: #d8b878; --color-clay: #b96543; --color-ivory: #f5f0e5; }
+/* hallmark custom illustrated village tour */
+/* keep each activity visible beside its illustration */
+:root {
+  --color-forest:#193e32; --color-palm:#819b71; --color-gold:#d8b878; --color-clay:#b96543; --color-ivory:#f5f0e5;
+  --forest:var(--color-forest); --palm:var(--color-palm); --gold:var(--color-gold); --ivory:var(--color-ivory);
+  --paper:#fffaf0; --ink:#31493e; --rust:#a23d20; --sun:#ffcf73; --white:#fff;
+  --line:#d8d5c4; --land:#e6edd4; --grove:#bfd6aa; --water:#74c6c5; --shade:#193e3240;
+  --sans:system-ui,sans-serif; --serif:Georgia,'Times New Roman',serif;
+  --round:1.15rem;
+}

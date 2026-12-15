@@ -1,38 +1,8 @@
-# Demo script and acceptance checklist
+# Checkpoint release checks
 
-## 2–3 minute demo script
-1. Open the destination landing page as a tourist planning an excursion from Hoi An. Explain that the website is the digital marketing channel.
-2. Switch EN to VI and back. Explain multilingual access.
-3. Compare Sightseer and Hands-on Explorer; choose Hands-on Explorer. Explain these are based on reported visitor behaviours.
-4. Open the schematic map and select the net-making mission. Read a short story and an appropriately bounded activity.
-5. Press the clearly labeled simulated check-in and complete the learning step. See one collectible and 100 XP.
-6. Open the passport. Refresh; verify progress remains.
-7. Show woven products and the optional route to support artisans. Explain we promote existing skills rather than expecting artisans to operate the platform.
-8. Share a destination/itinerary summary. If needed, explain this is a prototype: no live QR/GPS, booking, or verified impact. Finish with the vision of local livelihoods and heritage preservation.
-
-## Acceptance tests
-Mark each PASS / FAIL / NOT TESTED after testing, with evidence or reproduction steps for failures.
-- Public landing screen works without selecting a persona.
-- Locale switch updates all visible labels, instructions, navigation, reward text and error states.
-- Both styles selectable, with meaningfully different mission instructions; switching retains progress.
-- Interactive schematic map and equivalent list open correct mission; back navigation works.
-- Check-in is visibly simulated; no requirement for camera, GPS or government API.
-- First completion earns exactly 100 XP and one unique token; repeat earns no additional XP.
-- All four missions can be completed; full passport shows four tokens and 400 XP.
-- Progress survives refresh; corrupt storage and blocked storage do not crash app.
-- Reset asks for confirmation, then clears only journey state; language stays.
-- Invalid routes recover gracefully; no dead clickable controls or false success messages.
-- Craft showcase has no fictitious verified businesses, prices, bookings or promises.
-- Sharing works with supported browser action or honest text copy fallback; cancel/error handled.
-- At 360/390px and desktop, no clipping, overlapping content or horizontal scroll.
-- Keyboard reaches all critical actions; focus visible; status changes have accessible text.
-- Reduced-motion preference respected; content usable without animation.
-- Critical demo works offline after initial load or from a locally served build with network disabled.
-- No personal information collected; no misleading tracking, working GPS or QR claims.
-- Presentation screenshots match the actual prototype and distinguish research from hypothetical impact.
-
-## Release rule
-Block delivery for broken navigation, fabricated factual claims, missing language functionality, broken mission or persistence flows, or failure of the planned demo. Document remaining cosmetic issues honestly. Do not claim production readiness.
-
-## Pilot questions for later
-Where do visitors discover the village? Do visitors move from photography to participation? Does the experience create direct opportunities for artisans without adding burdens? Are residents comfortable with content and visitor volume? These are hypotheses, not demonstrated outcomes.
+1. Build and run the regression checks in README.md. Test with fresh coordinator, station and visitor profiles. Keep test credentials outside source control.
+2. Confirm anonymous admin calls fail. Sign in and pair each display separately. Four different daily codes must appear. Reload, check the displayed date and verify one station cannot request another code.
+3. Test the two roles in both languages. On widths 360, 390, 768 and 1366, check orbit, zoom, pan, reset, picking, route changes and the 2D list. Disable WebGL and retest. In demo mode close a stop and update bilingual notes. Confirm it drops from the open route without awarding credit. Restore availability.
+4. At each stop try a wrong answer and retry. Reject a scan before learning, an incorrect code and a code from another station. Test denial of camera permission, typed entry, QR links and camera decoding. Repeat scans and switch roles after earning stamps. Refresh and verify the passport and next stop.
+5. Expect no reward before four verified visits. At 400 XP inspect and claim the reward. Concurrent claims must yield one success. Reload and reset. The previous claim must remain recorded. Check expiry and midnight rollover with the server tests.
+6. Check direct links, invalid IDs and share fallback. Confirm the public QR opens the website only. Mask all live codes in presentation screenshots. Browser tests do not replace a local pilot with actual devices, confirmed access and an independent visitor.

@@ -1,0 +1,8 @@
+*.md
+team-of-three/
+scripts/
+.env*
+*.local
+src/state/*.test.mjs
+dist/
+.git/

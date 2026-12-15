@@ -1,4 +1,4 @@
-# AGENTS.md — Tra Nhieu GO Shared Project Guardrails
+# AGENTS.md | Tra Nhieu GO Shared Project Guardrails
 
 Applies to all three team members and their Codex sessions, on separate devices.
 Two people build **one integrated prototype**; one person creates the presentation.
@@ -7,7 +7,7 @@ This file is the shared project authority. Read it before planning or editing.
 ## 1. Start every session with the project context
 
 - Read PROJECT_BRIEF.md, EXPERIENCE_DESIGN.md, BUILD_SPEC.md, DEMO_QA.md and CODEX_PROMPTS.md, when available.
-- Read your assigned role file in roles/. Follow its scope and file ownership.
+- Use the current role table in section 7. The earlier team-of-three files are historical.
 - Inspect the existing files before scaffolding, replacing or restructuring anything.
 - Treat the shared build specification as the technical contract. If a required file is missing or instructions conflict, flag this and coordinate before making an incompatible change.
 - Do not claim work has been merged, tested, deployed or approved unless verified.
@@ -30,9 +30,9 @@ Provide one coherent experience:
 - Public destination discovery before onboarding.
 - English/Vietnamese language selection.
 - Tourist persona selection.
-- Illustrative village map with accessible equivalent list.
+- Interactive 3D village with independent rerouting, a 2D fallback and an accessible list.
 - Persona-specific cultural missions.
-- Simulated check-ins, digital collectibles, XP and cultural passport.
+- Server-verified daily check-ins, digital collectibles, XP and cultural passport.
 - Local craft and product discovery.
 - Completion and itinerary sharing.
 
@@ -40,27 +40,25 @@ Do not recreate Pokémon GO's proprietary interface, characters, artwork or bran
 
 ## 4. Self-guided tour and tourist personas
 
-Fieldwork identified two reported behaviours: taking photographs and trying a small part of a craft. The four playable personas are proposed design extensions. The fieldwork did not independently validate four tourist segments. Keep this distinction in the presentation.
+Fieldwork identified two reported behaviours: taking photographs and trying a small part of a craft. The two playable roles are proposed design responses. No market segments were validated. Keep this distinction in the presentation.
 
 Use these names and taglines in English and provide Vietnamese translations.
 
 | Persona | Tagline | Focus |
 | --- | --- | --- |
 | The Sightseer | Discover and capture. | Photography, scenic locations and visual discovery |
-| The Craft Apprentice | Learn and create. | Hands-on craftsmanship and learning from local artisans |
-| The Cultural Explorer | Uncover local stories. | Cultural heritage, traditional livelihoods and storytelling |
-| The Nature Adventurer | Explore and protect. | Local ecosystems, nipa palm forests and environmental discovery |
+| Craft Explorer | Learn and create. | Hands-on craftsmanship and learning from local artisans |
 
-Provide four visually distinct illustrated cards with gameplay descriptions, clear selection states and a confirmation button. Allow switching and show the active persona in the passport. All four locations remain available to everyone.
+Provide two visually distinct illustrated cards with gameplay descriptions, clear selection states and a confirmation button. Allow switching and show the active persona in the passport. All four locations remain available to everyone.
 
-Implement all 16 mission variations in both languages. Adapt the activity and learning prompt to the selected persona.
+Implement all eight mission variations in both languages. Adapt the activity and learning prompt to the selected persona.
 
-| Location | Sightseer | Craft Apprentice | Cultural Explorer | Nature Adventurer |
-| --- | --- | --- | --- | --- |
-| Fishnet making | Observe colourful nets | Learn a simple knot | Discover fishing heritage | Learn about sustainable fishing |
-| Sedge weaving | Find woven patterns | Try a weaving step | Discover generational skills | Explore natural materials |
-| Basket boats | Observe boat designs | Explore bamboo weaving | Discover boat-making traditions | Learn about river connections |
-| Nipa palm forest | Discover scenic views | Learn about palm leaf crafts | Explore traditional livelihoods | Learn about the ecosystem |
+| Location | Sightseer | Craft Explorer |
+| --- | --- | --- |
+| Fishnet making | Identify mesh openings | Trace a knot repair |
+| Sedge weaving | Find a stripe | Follow fibre preparation and interlacing |
+| Basket boats | Observe the round fishing boat | Follow weaving and rim construction |
+| Nipa palm forest | Find habitat for young fish | Discover leaf uses |
 
 Visitors must be able to follow the tour independently. Treat hands-on activities as proposals requiring artisan consent and supervision. Offer an independent observation or learning alternative at every stop. Ask permission before photographing people.
 
@@ -82,24 +80,24 @@ Build a demo-ready MVP, not a production tourism platform.
 
 - Use one shared repository, frontend application, design system and state store. Person 1 establishes the React + TypeScript + Vite scaffold (or coordinates an agreed existing stack).
 - Follow BUILD_SPEC.md for routes, schema, translations and shared state.
-- Stable mission IDs: nets, mats, boats, palms. Locale: en or vi. Shared type: `type Persona = "sightseer" | "craft_apprentice" | "cultural_explorer" | "nature_adventurer"`. Coordinate this contract between Persons 1 and 2 before implementation.
-- Persist versioned progress with localStorage key tra-nhieu-go:v1; preserve the selected persona after refresh and handle corrupted or unavailable storage gracefully. Retain legacy sightseer and migrate hands_on to craft_apprentice. Preserve valid completed locations and language.
+- Stable mission IDs: nets, mats, boats, palms. Locale: en or vi. Shared type: `type Persona = "sightseer" | "craft_explorer"`. Coordinate this contract between Persons 1 and 2 before implementation.
+- Store locale, persona and route preferences under tra-nhieu-go:v1. Migrate hands_on and craft_apprentice to craft_explorer. Keep old simulated stamps separate. Verified progress lives in PostgreSQL.
 - XP = 100 times the count of unique completed missions; maximum 400 XP. Derive collectibles from completed IDs. Award once per location, even after switching personas or repeating a check-in.
-- Completion requires explicit simulated check-in and learning confirmation.
+- Completion requires activity confirmation, a correct answer and a valid daily code for the active station.
 - Language/persona switching preserves progress; reset requires confirmation.
-- Map geography is illustrative, not real navigation. Clearly label simulated check-ins and digital-only rewards.
-- No live GPS, real QR validation, bookings, payments, mandatory accounts, tourist tracking or unapproved external integrations.
-- Bundle critical assets; the primary demonstration should not depend on external services.
+- Map geography is illustrative, not real navigation. Label the bicycle start, return point and keychain as proposals. Issue one 24-hour code after four distinct visits. Require atomic redemption by an authenticated coordinator.
+- No live GPS, government QR integration, bookings, payments, mandatory accounts, tourist tracking or unapproved external integrations.
+- Bundle critical assets; verified stamps require network access.
 - Shared palette: forest #193E32, palm #819B71, gold #D8B878, clay #B96543, ivory #F5F0E5. Preserve accessible contrast.
 - Prioritise responsive layouts, readable typography, accessible controls, keyboard navigation and reduced-motion support.
 
 ## 7. Team ownership (three separate devices)
 
-| Person | Role file | Ownership |
+| Person | Role | Ownership |
 | --- | --- | --- |
-| 1 | roles/PERSON_1_PLATFORM_DESIGN.md | Scaffold, app shell, landing, onboarding, shared state, design tokens, craft showcase, integration and final website QA |
-| 2 | roles/PERSON_2_GAMEPLAY_PASSPORT.md | Map, missions and their localized content, passport, rewards, completion and sharing |
-| 3 | roles/PERSON_3_PRESENTATION.md | Interview synthesis, presentation, evidence, actual screenshots, pitch and final slides/PDF |
+| 1 | Platform and design | Shell, map, rerouting, state and backend, admin, displays, final QA and deployment |
+| 2 | Gameplay and passport | Activities, learning visuals, scanner, passport, redemption and sharing |
+| 3 | Presentation | Interview synthesis, presentation, evidence, actual screenshots, pitch and final slides/PDF |
 
 ### Cross-device coordination
 
@@ -128,10 +126,10 @@ Follow the seven FPT sections and the slide-role Markdown outline (suggested 15 
 Before handing off, test the integrated website:
 - Build succeeds and the documented start command works.
 - Public discovery, language/persona selection, map/list, all four missions, passport and craft showcase are usable.
-- Test all four personas and all 16 mission variations in English and Vietnamese. Verify that switching preserves XP and collectibles and that refresh restores the active persona.
+- Test both personas and all eight mission variations in English and Vietnamese. Verify that switching preserves XP and collectibles and that refresh restores the active persona.
 - One completed mission awards 100 XP; repeating it adds nothing; all four award 400 XP.
 - Refresh, invalid mission IDs, switching language/persona, reset and share fallback behave correctly.
-- Mobile and desktop layouts remain readable and keyboard-accessible; primary flow does not rely on GPS, camera or internet.
+- Mobile and desktop layouts remain readable and keyboard-accessible; primary flow does not rely on GPS or a camera.
 - Clearly communicate known limitations and incomplete features.
 - Provide actual verified mobile and desktop screenshots to the presentation lead. The presentation must match the final implementation and accurately label research limitations.
 

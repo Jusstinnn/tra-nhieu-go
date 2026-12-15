@@ -1,3 +1,5 @@
+> Historical scaffold instructions. Use [AGENTS.md](AGENTS.md) for current responsibilities, the two playable personas and eight activities. The original workflow and two-style examples below are retained for reference only.
+
 # Copy-ready Codex prompts — three-device greenfield workflow
 
 Start with Prompt 0 only. After its handoff, run prompts 1–3 in parallel on three devices. Keep this file and all specs in the shared repository.
