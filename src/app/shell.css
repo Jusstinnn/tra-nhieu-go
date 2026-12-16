@@ -45,7 +45,7 @@ p{margin:1rem 0;color:var(--ink);font-size:1.08rem}
 .art{display:block;aspect-ratio:1;background:url('/village.jpg') no-repeat;background-size:202% 202%;border-radius:var(--round)}
 .portrait{background-image:url('/visitors.jpg')}
 .tile .art{border-radius:var(--round)}
-.tile h3,.stamp h3,.crafts h2,.mission h3{margin:.9rem 0}
+.tile h3,.stamp h3,.crafts h2{margin:.9rem 0}
 .center{text-align:center}
 .choices{gap:1.1rem;margin:2rem 0}
 .choice{text-align:left;position:relative;border-radius:var(--round);border:1px solid var(--line);background:var(--white);transition:transform .18s}
@@ -63,8 +63,7 @@ p{margin:1rem 0;color:var(--ink);font-size:1.08rem}
 .profile .art{width:3rem;flex-shrink:0;border-radius:50%}
 .row{gap:.6rem}
 .split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:4%;margin-top:1.8rem}
-.mission{grid-template-columns:minmax(0,.84fr) minmax(0,1fr);gap:5%}
-.mission h2,.crafts h2{font-size:1.85rem}
+.crafts h2{font-size:1.85rem}
 .note{font-size:.97rem;background:var(--ivory);border:1px solid var(--gold);padding:.8rem 1rem}
 .answers{display:grid;gap:.55rem}
 .answers button{border:1px solid var(--palm);padding:.85rem 1rem;text-align:left;border-radius:.75rem}
@@ -85,8 +84,6 @@ p{margin:1rem 0;color:var(--ink);font-size:1.08rem}
 .ledger{margin-top:1.6rem;border-radius:var(--round);padding:1.55rem 2rem}
 .ledger strong{color:var(--sun);font-size:1.4rem}
 .stamp{padding:1.3rem;border:1px dashed var(--palm);border-radius:var(--round);text-align:center}
-.stamp .art{width:70%;margin:auto;border-radius:50%;outline:2px solid var(--gold);outline-offset:4px}
-.locked .art{filter:grayscale(1);opacity:.55}
 .stamp p{font-size:1rem}
 .crafts{grid-template-columns:repeat(3,minmax(0,1fr))}
 textarea{display:block;width:100%;height:9rem;border:1px solid;padding:.5rem}
@@ -100,7 +97,6 @@ footer a{text-decoration:underline}
   .hero>div{width:54%}
   .hero img{width:64%}
   .hero p{width:80%}
-  .mission{grid-template-columns:minmax(0, .68fr) minmax(0,1fr)}
   .copy{font-size:1rem}
 }
 @media(max-width:720px){
@@ -128,9 +124,6 @@ footer a{text-decoration:underline}
   .choice input:checked:after{line-height:1.3rem}
   .center h1{font-size:2.05rem}
   .split,.crafts{grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1rem}
-  .mission>div:first-child{display:flex;align-items:center;gap:1rem}
-  .mission .art{width:34%;flex-shrink:0}
-  .mission h1{font-size:2.15rem}
   .ledger,.stamp{padding:1rem .65rem}
   .ledger h2{font-size:1.45rem}
   .ledger strong{font-size:1rem}

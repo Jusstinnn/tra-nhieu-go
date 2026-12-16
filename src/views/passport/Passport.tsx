@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { Art, Arrow, Profile, useTour } from '../../components/ui/Tour'
+import { Arrow, Profile, useTour } from '../../components/ui/Tour'
+import { StampArt } from '../../components/ui/StampArt'
 import { missions } from '../../data/missions'
 import { xp } from '../../state/progress'
 import { missionIds } from '../../state/types'
@@ -19,7 +20,7 @@ export function Passport() {
       const m = missions[id]
       const done = completed.includes(id)
       return <Link key={id} to={'/mission/'+id} className={done ? 'stamp' : 'stamp locked'}>
-        <Art id={id}/><h3>{m.rewardName[locale]}</h3>
+        <StampArt id={id} collected={done}/><h3>{m.rewardName[locale]}</h3>
         <b>{done ? t('Collected','Đã nhận') : t('Locked','Chưa mở')}</b>
         <p>{done ? journey?.stations[id].story[locale]||m.story[locale] : m.title[locale]}</p>
         <u>{done ? t('Revisit','Xem lại') : t('Visit stop','Khám phá')}</u>
