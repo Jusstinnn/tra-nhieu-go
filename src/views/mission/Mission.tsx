@@ -40,16 +40,26 @@ export function Mission({id}:{id:MissionId}){
   }
   return <>
     <div className="row"><h1>{m.title[locale]}</h1><Profile/></div>
+    <section className="village-voices" aria-labelledby="village-voices-title">
+      {/* Publish resident media after local review of the transcript, translation, captions, credit, consent record and fallback text. */}
+      <div>
+        <h2 id="village-voices-title">{t('Village voices','Tiếng nói người dân')}</h2>
+        <p>{t('Resident stories will be added after local review.','Câu chuyện của người dân sẽ được bổ sung sau khi được địa phương xem xét.')}</p>
+      </div>
+      <p><strong>{t('Fieldwork summary','Tóm tắt khảo sát thực địa')}</strong><br/>{m.context[locale]}</p>
+    </section>
     <div className="split mission">
       <article>
         <Art id={id}/>
         <p>{station?.story[locale]||m.story[locale]}</p>
-        <p>{m.context[locale]}</p>
         {id==='palms'&&<a className="text" href="https://www.nparks.gov.sg/florafaunaweb/flora/2/6/2658">{t('Leaf uses • NParks','Công dụng của lá • NParks')}</a>}
       </article>
       <section>
-        <h2>{t('Look closely','Quan sát kỹ')}</h2>
-        <Steps m={m} locale={locale}/>
+        <details className="craft-guide">
+          <summary>{id==='palms'?t('Explore the illustrations','Khám phá qua hình minh họa'):t('Explore the craft','Tìm hiểu nghề thủ công')}</summary>
+          <Steps m={m} locale={locale}/>
+          {id==='palms'&&<p>{t('The roof illustration shows a regional use of palm leaves. The team is still checking whether it is practised locally.','Hình mái nhà minh họa một cách dùng lá dừa nước trong khu vực. Nhóm vẫn đang tìm hiểu xem cách này có được áp dụng tại địa phương hay không.')}</p>}
+        </details>
         {station?.info[locale]&&<p>{station.info[locale]}</p>}
         {!task?<Link className="btn" to="/start" state={{stop:id,query:search}}>{t('Choose your explorer','Chọn nhân vật')}</Link>:<>
           <p><b>{task.activity[locale]}</b></p>

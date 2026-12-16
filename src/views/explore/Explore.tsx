@@ -38,6 +38,7 @@ export function Explore(){
   },[flat])
   const signature=path.join(',')
   useEffect(()=>{scene.current?.route(points)},[signature,ready])
+  useEffect(()=>{scene.current?.highlight(focused)},[focused,ready])
   function move(id:MissionId,index:number){
     const rest=remaining.filter(x=>x!==id)
     rest.splice(index,0,id)
@@ -51,10 +52,10 @@ export function Explore(){
     <div className="atlas">
       <div>
         <div className="row">
-          <strong aria-live="polite">{completed.length}/4 • {next?t('Next','Tiếp theo')+' • '+missions[next].title[locale]:completed.length===4?t('Complete','Hoàn thành'):t('No open stops','Không có điểm mở')}</strong>
+          <strong role="status" aria-atomic="true">{completed.length}/4 • {next?t('Next stop','Điểm dừng tiếp theo')+' • '+missions[next].title[locale]:completed.length===4?t('Complete','Hoàn thành'):t('No open stops','Không có điểm mở')}</strong>
           <div className="control">
-            {!flat&&<button onClick={()=>{scene.current?.reset();select(undefined)}}>{t('Reset view','Đặt lại góc nhìn')}</button>}
-            <button onClick={()=>{mode(!flat);fail(false)}}>{flat?'3D':'2D'}</button>
+            {!flat&&<button onClick={()=>scene.current?.reset()}>{t('Reset view','Đặt lại góc nhìn')}</button>}
+            <button onClick={()=>{mode(!flat);fail(false)}} aria-label={flat?t('Switch to 3D map','Chuyển sang bản đồ 3D'):t('Switch to 2D map','Chuyển sang bản đồ 2D')}>{flat?'3D':'2D'}</button>
           </div>
         </div>
         <div key={flat?'2d':'3d'} className={'terrain '+(flat?'flat':'')} ref={holder}>
@@ -67,7 +68,7 @@ export function Explore(){
           {missionIds.map(id=>{
             const {x,y}=missions[id].mapPosition
             return <button key={id} className={'marker '+(id===next?'next':'')} data-id={id} style={flat?{left:x+'%',top:y+'%'}:undefined}
-              aria-label={missions[id].title[locale]+' • '+status(id)} onClick={()=>choose(id)}>
+              aria-pressed={focused===id} aria-controls="stop-preview" aria-label={missions[id].title[locale]+' • '+status(id)} onClick={()=>choose(id)}>
               {done(id)?'✓':open(id)?remaining.indexOf(id)+1:'×'} {missions[id].title[locale]}
             </button>
           })}
@@ -75,7 +76,7 @@ export function Explore(){
         {error&&<p role="alert">{t('3D unavailable. Use 2D or retry 3D.','Không tải được 3D. Dùng 2D hoặc thử lại.')}</p>}
         {!flat&&<p className="hint">{t('Drag to rotate. Pinch or scroll to zoom. Pan with two fingers or right-drag.','Kéo để xoay. Chụm tay hoặc cuộn để thu phóng. Dùng hai ngón tay hoặc kéo chuột phải để di chuyển.')}</p>}
       </div>
-      <aside aria-live="polite">
+      <aside id="stop-preview" aria-live="polite">
         <div className="row"><h2>{m.title[locale]}</h2><Art id={focused}/></div>
         <b>{status(focused)}</b>
         <p>{journey?.stations[focused].story[locale]||m.story[locale]}</p>
@@ -93,7 +94,7 @@ export function Explore(){
     <p>{t('Choose any order. All four verified stops are required. Return to closed stops later.','Tùy chọn thứ tự. Cần xác minh đủ bốn điểm. Hãy quay lại điểm tạm đóng sau.')}</p>
     {[...remaining,...order.filter(x=>!remaining.includes(x))].map((id,i)=><div className="stop" key={id}>
       <span>{done(id)?'✓':open(id)?i+1:'×'}</span>
-      <button className="pick" onClick={()=>{choose(id);holder.current?.scrollIntoView({block:'center'})}}>{missions[id].title[locale]}<small>{status(id)}</small></button>
+      <button className="pick" aria-pressed={focused===id} aria-controls="stop-preview" onClick={()=>choose(id)}>{missions[id].title[locale]}<small>{status(id)}</small></button>
       {remaining.includes(id)&&<div className="control">
         <button disabled={!i} aria-label={t('Move up ','Lên ')+missions[id].title[locale]} onClick={()=>move(id,i-1)}>↑</button>
         <button disabled={i===remaining.length-1} aria-label={t('Move down ','Xuống ')+missions[id].title[locale]} onClick={()=>move(id,i+1)}>↓</button>

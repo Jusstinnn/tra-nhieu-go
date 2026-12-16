@@ -1,4 +1,12 @@
+import {useId,useState} from 'react'
 import type { Mission,Locale } from '../../state/types'
+
+const observations = {
+  nets: {step: 2, feature: {en:'The repaired opening',vi:'Mắt lưới đã vá'}, text: {en:'The highlighted knot joins the repair to the edge of an existing opening.',vi:'Nút thắt được tô màu nối phần vá với mép mắt lưới còn nguyên.'}},
+  mats: {step: 1, feature: {en:'A strip crossing',vi:'Vị trí các sợi đan giao nhau'}, text: {en:'Follow a gold strip. It covers one coloured row, then passes beneath the next.',vi:'Dõi theo một sợi màu vàng. Sợi nằm trên một hàng màu rồi luồn xuống dưới hàng tiếp theo.'}},
+  boats: {step: 2, feature: {en:'The circular rim',vi:'Vành thúng tròn'}, text: {en:'The opening looks oval from this angle. Follow the same rim all the way around to see how it meets the curved hull.',vi:'Từ góc này, miệng thúng trông như hình bầu dục. Dõi theo cả vòng để thấy vành nối với thân thúng cong.'}},
+  palms: {step: 2, feature: {en:'Overlapping leaf rows',vi:'Các hàng lá xếp chồng'}, text: {en:'In this regional roofing example, each row covers the upper edge of the row below.',vi:'Trong ví dụ lợp mái của khu vực này, mỗi hàng lá phủ lên mép trên của hàng bên dưới.'}},
+}
 
 const teal='#226866',clay='#bb502b',gold='#e4ae55'
 function drawing(id:string,i:number){
@@ -28,7 +36,16 @@ function drawing(id:string,i:number){
   </>
 }
 export function Steps({m,locale}:{m:Mission;locale:Locale}){
-  return <ol className="steps">{m.steps.map((step,i)=><li key={i}>
-    <svg viewBox="0 0 120 94" fill="none" stroke={teal} strokeWidth="4" strokeLinejoin="round" role="img" aria-label={step[locale]}>{drawing(m.id,i)}</svg>
-    {i+1}. {step[locale]}</li>)}</ol>
+  const observation=observations[m.id]
+  const [revealed,reveal]=useState(false)
+  const observationId=useId()
+  return <>
+    <ol className="steps">{m.steps.map((step,i)=>{
+      const illustration=<svg viewBox="0 0 120 94" fill="none" stroke={teal} strokeWidth="4" strokeLinejoin="round" role="img" aria-label={step[locale]}>{drawing(m.id,i)}</svg>
+      return <li key={i}>{i===observation.step?<button type="button" className="observe" aria-expanded={revealed} aria-controls={observationId} onClick={()=>reveal(!revealed)}>
+        {illustration}<span>{locale==='en'?'Look closer':'Quan sát kỹ hơn'} · {observation.feature[locale]}</span>
+      </button>:<>{illustration}{step[locale]}</>}</li>
+    })}</ol>
+    <div id={observationId} aria-live="polite">{revealed&&<p className="observation">{observation.text[locale]}</p>}</div>
+  </>
 }
