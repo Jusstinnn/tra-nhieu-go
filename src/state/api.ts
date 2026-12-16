@@ -12,7 +12,7 @@ const errors:Record<string,[string,string]>={
   inactive:['Station closed. Choose another stop for now.','Điểm đang đóng. Hãy chọn điểm khác.'],
   code:['Code does not match this stop today. Check the station and date.','Mã không khớp với điểm này hôm nay. Kiểm tra điểm và ngày.'],
   learn:['Finish the activity for this explorer in this browser first.','Hoàn thành hoạt động của nhân vật trong trình duyệt này trước.'],
-  retry:['Try again. Check the illustrated steps above.','Hãy thử lại. Xem các bước minh họa phía trên.'],
+  retry:['Try again. Use the guidance and drawings for a clue.','Hãy thử lại. Xem phần hướng dẫn và hình minh họa để tìm gợi ý.'],
   claimed:['Already redeemed. No second claim allowed.','Đã đổi quà. Không được đổi lần nữa.'],
   expired:['This reward has expired.','Mã đổi quà đã hết hạn.'],
   translation:['Enter both languages for each edited field.','Nhập cả hai ngôn ngữ cho mỗi mục.'],

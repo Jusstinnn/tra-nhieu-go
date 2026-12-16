@@ -1,7 +1,8 @@
 import {useState} from 'react'
 import {Link,useLocation} from 'react-router-dom'
-import {Art,Profile,useTour} from '../../components/ui/Tour'
-import {Steps} from '../../components/learning/Steps'
+import {Profile,useTour} from '../../components/ui/Tour'
+import {StopPhoto} from '../../components/ui/StopPhoto'
+import {FieldActivity,Steps} from '../../components/learning/Steps'
 import {Scanner} from '../../components/ui/Scanner'
 import {missions} from '../../data/missions'
 import {message} from '../../state/api'
@@ -42,14 +43,20 @@ export function Mission({id}:{id:MissionId}){
     <div className="row"><h1>{m.title[locale]}</h1><Profile/></div>
     <div className="split mission">
       <article>
-        <Art id={id}/>
+        <figure className="mission-photo">
+          <StopPhoto id={id}/>
+          {id==='nets'&&<figcaption>{t('A lift net in use on the Thu Bồn River, Duy Vinh (2018).','Vó đánh cá trên sông Thu Bồn, Duy Vinh (2018).')}</figcaption>}
+          {id==='palms'&&<figcaption>{t('Trà Nhiêu nipa palms in 2018. Ask locally about current access.','Rừng dừa nước Trà Nhiêu năm 2018. Hãy hỏi người dân về lối vào hiện nay.')}</figcaption>}
+        </figure>
         <p>{station?.story[locale]||m.story[locale]}</p>
-        <p>{m.context[locale]}</p>
-        {id==='palms'&&<a className="text" href="https://www.nparks.gov.sg/florafaunaweb/flora/2/6/2658">{t('Leaf uses • NParks','Công dụng của lá • NParks')}</a>}
       </article>
       <section>
-        <h2>{t('Look closely','Quan sát kỹ')}</h2>
-        <Steps m={m} locale={locale}/>
+        <div className="village-guidance">
+          <h2>{t('Guidance from the village','Hướng dẫn từ người dân')}</h2>
+          <p className="guidance-label">{t('Fieldwork summary','Tóm tắt ghi nhận thực địa')}</p>
+          <p>{m.context[locale]}</p>
+          <small>{t('Recordings and quotes are pending local review and permission. At the stop, ask whether someone is available to guide you.','Bản ghi và trích dẫn đang chờ người dân xem lại và đồng ý. Tại điểm dừng, hãy hỏi xem có ai rảnh hướng dẫn bạn không.')}</small>
+        </div>
         {station?.info[locale]&&<p>{station.info[locale]}</p>}
         {!task?<Link className="btn" to="/start" state={{stop:id,query:search}}>{t('Choose your explorer','Chọn nhân vật')}</Link>:<>
           <p><b>{task.activity[locale]}</b></p>
@@ -60,6 +67,12 @@ export function Mission({id}:{id:MissionId}){
             <p>Could you show me how this works? / Bạn có thể chỉ cho tôi cách làm được không?</p>
             <p>Thank you for sharing your craft. / Cảm ơn bạn đã chia sẻ về nghề của mình.</p>
             <small>{t('Translations pending local review.','Bản dịch chờ người địa phương kiểm tra.')}</small>
+          </details>
+          {persona&&<FieldActivity m={m} locale={locale} persona={persona}/>}
+          <details className="craft-reference">
+            <summary>{id==='palms'?t('View illustrated field notes','Xem ghi chú thực địa có hình'):t('View craft diagrams','Xem hình minh họa nghề thủ công')}</summary>
+            <Steps m={m} locale={locale}/>
+            {id==='palms'&&<a className="text" href="https://www.nparks.gov.sg/florafaunaweb/flora/2/6/2658">{t('Leaf uses • NParks','Công dụng của lá • NParks')}</a>}
           </details>
           {station&&!station.active?<p>{t('Station closed. Choose another stop.','Điểm đang đóng. Chọn điểm khác.')}</p>:
           !learned?<>

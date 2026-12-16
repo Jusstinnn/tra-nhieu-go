@@ -7,7 +7,7 @@ export const missions: Record<MissionId, Mission> = {
     story: { en: 'A fishing net begins with a strand of twine. Knots join the strands into a mesh that fishers can mend one opening at a time.', vi: 'Từ những sợi dây, người đan thắt nút thành từng mắt lưới. Người đánh cá có thể vá riêng từng mắt bị rách.' },
     safety: { en: 'Leave working nets in place. Ask before taking photos of people.', vi: 'Hãy để nguyên lưới đang dùng. Xin phép trước khi chụp ảnh người dân.' },
     steps: [{en:'Tie around a strand',vi:'Thắt quanh sợi'},{en:'Match the next opening',vi:'Canh mắt kế tiếp'},{en:'Mend the gap with a knot',vi:'Thắt nút vá chỗ rách'}],
-    context: {en:'Some nets are decorated for visitors. One fisher described switching to smaller river nets with age.',vi:'Một số lưới được trang trí cho khách xem. Một ngư dân kể rằng khi lớn tuổi, ông chuyển sang dùng lưới nhỏ trên sông.'},
+    context: {en:'The fieldwork notes describe visitors photographing colourful nets and some visitors learning a small part of a craft directly from an artisan.',vi:'Ghi nhận thực địa cho thấy có khách chụp ảnh lưới nhiều màu, và có khách học một thao tác thủ công trực tiếp từ nghệ nhân.'},
     instructions: {
       sightseer: {
         activity: { en: 'Frame two contrasting colours in the hanging nets. Follow one strand until it meets another.', vi: 'Chọn hai màu tương phản trên lưới. Dõi theo một sợi đến chỗ giao với sợi khác.' },
@@ -29,7 +29,7 @@ export const missions: Record<MissionId, Mission> = {
     story: { en: 'Weavers cross plant fibres in repeated rows to form a mat. A change in colour or spacing turns those rows into a pattern.', vi: 'Người dệt đan các sợi cói thành từng hàng để tạo mặt chiếu. Thay đổi màu hoặc khoảng cách sẽ tạo nên hoa văn.' },
     safety: { en: 'Watch from a respectful distance. Leave the loom and tools to the weaver.', vi: 'Hãy quan sát từ khoảng cách phù hợp. Để người dệt sử dụng khung và dụng cụ.' },
     steps: [{en:'Dry and sort sedge',vi:'Phơi và chọn cói'},{en:'Weave over and under',vi:'Đan lên rồi xuống'},{en:'Repeat rows into a mat',vi:'Lặp hàng thành chiếu'}],
-    context: {en:'The team also saw fans and coasters. Older weavers described difficulties finding buyers.',vi:'Nhóm cũng thấy quạt và đế lót ly. Người dệt lớn tuổi kể rằng họ gặp khó khăn khi tìm người mua.'},
+    context: {en:'The team saw woven fans and coasters. The fieldwork reported that older mat weavers had difficulty finding buyers.',vi:'Nhóm đã thấy quạt đan và đế lót ly. Theo ghi nhận thực địa, một số người dệt chiếu lớn tuổi gặp khó khăn khi tìm người mua.'},
     instructions: {
       sightseer: {
         activity: { en: 'Find a stripe on the mat and follow it across the weave. Compare its colours with the coaster diagram.', vi: 'Tìm một sọc trên chiếu và dõi theo đường dệt. So sánh màu với hình đế lót ly.' },

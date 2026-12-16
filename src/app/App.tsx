@@ -3,6 +3,7 @@ import './tour.css'
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { useTour } from '../components/ui/Tour'
+import { PhotoCredits } from '../components/ui/StopPhoto'
 import { xp } from '../state/progress'
 import { missionIds } from '../state/types'
 import { Landing } from '../views/landing/Landing'
@@ -72,6 +73,7 @@ export function App() {
       </Routes>
     </main>
     <footer className="wrap"><span>{t('Illustrative route. Use this browser to keep your passport.', 'Lộ trình minh họa. Dùng cùng trình duyệt để giữ hộ chiếu.')}</span>
+      <PhotoCredits/>
       <Link to="/finish">{t('Journey summary','Tổng kết hành trình')}</Link>
     </footer>
   </>

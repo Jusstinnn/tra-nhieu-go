@@ -1,4 +1,5 @@
-import type { Mission,Locale } from '../../state/types'
+import {useState} from 'react'
+import type {Mission,Locale,Localized,MissionId,Persona} from '../../state/types'
 
 const teal='#226866',clay='#bb502b',gold='#e4ae55'
 function drawing(id:string,i:number){
@@ -27,8 +28,63 @@ function drawing(id:string,i:number){
     {i===1&&<path d="M47 55Q61 42 80 55L95 46V64L80 55Q61 68 47 55Z" fill={clay}/>}
   </>
 }
+function Diagram({id,index}:{id:MissionId;index:number}){
+  return <svg viewBox="0 0 120 94" fill="none" stroke={teal} strokeWidth="4" strokeLinejoin="round" aria-hidden="true">{drawing(id,index)}</svg>
+}
+
 export function Steps({m,locale}:{m:Mission;locale:Locale}){
   return <ol className="steps">{m.steps.map((step,i)=><li key={i}>
-    <svg viewBox="0 0 120 94" fill="none" stroke={teal} strokeWidth="4" strokeLinejoin="round" role="img" aria-label={step[locale]}>{drawing(m.id,i)}</svg>
-    {i+1}. {step[locale]}</li>)}</ol>
+    <Diagram id={m.id} index={i}/>{step[locale]}</li>)}</ol>
+}
+
+const clues:Record<MissionId,{index:number;prompt:Localized;reveal:Localized}>={
+  nets:{index:2,prompt:{en:'Find the drawing where a knot closes the gap.',vi:'Tìm hình có nút thắt vá chỗ rách.'},reveal:{en:'A repair joins the loose ends to the mesh around the gap.',vi:'Nút vá nối các đầu dây lỏng với mắt lưới quanh chỗ rách.'}},
+  mats:{index:1,prompt:{en:'Find the mat with just two coloured rows woven so far.',vi:'Tìm hình tấm chiếu mới dệt được hai hàng màu.'},reveal:{en:'The crossing pattern begins with fibres passing over and under.',vi:'Hoa văn bắt đầu từ những sợi cói luồn lên xuống qua nhau.'}},
+  boats:{index:2,prompt:{en:'Find the boat with a rim around its opening.',vi:'Tìm thuyền thúng có vành quanh miệng.'},reveal:{en:'The rim holds the round shape of the woven hull.',vi:'Vành giữ dáng tròn của thân thúng đan.'}},
+  palms:{index:1,prompt:{en:'Find where a young fish shelters near the bank.',vi:'Tìm chỗ cá con trú ẩn gần bờ.'},reveal:{en:'The river edge is where residents described young fish finding shelter.',vi:'Người dân kể rằng cá con tìm nơi trú ẩn ở ven sông.'}},
+}
+
+export function FieldActivity({m,locale,persona}:{m:Mission;locale:Locale;persona:Persona}){
+  const [count,setCount]=useState(0)
+  const [retry,setRetry]=useState(false)
+  const t=(en:string,vi:string)=>locale==='en'?en:vi
+  const sequence=persona==='craft_explorer'
+  const clue=clues[m.id]
+  const goal=sequence?m.steps.length:1
+  const finished=count===goal
+  const prompt=sequence
+    ? m.id==='palms'
+      ? t('Start with shade at the riverbank, then choose the fish shelter and the roof covering.','Bắt đầu từ bóng mát ven sông, rồi chọn nơi cá trú ẩn và hình mái lợp.')
+      : t('Tap the three drawings in the order the craft takes shape.','Chọn ba hình theo thứ tự thực hiện.')
+    : clue.prompt[locale]
+
+  function pick(index:number){
+    if(finished||(sequence&&index<count))return
+    const correct=index===(sequence?count:clue.index)
+    if(correct)setCount(count+1)
+    setRetry(!correct)
+  }
+
+  return <section className="field-activity" aria-labelledby="field-activity-title">
+    <h3 id="field-activity-title">{sequence?t('Put the drawings in order','Xếp hình theo thứ tự'):t('Spot the detail','Tìm chi tiết')}</h3>
+    <p>{prompt}</p>
+    <div className="field-choices">
+      {[1,2,0].map(index=>{
+        const chosen=sequence?index<count:finished&&index===clue.index
+        return <button type="button" key={index} className="field-choice" onClick={()=>pick(index)}
+          aria-disabled={chosen||finished} data-chosen={chosen||undefined}>
+          <Diagram id={m.id} index={index}/>
+          {m.steps[index][locale]}
+          {chosen&&<small>{sequence?index+1:t('Found','Đã tìm thấy')}</small>}
+        </button>
+      })}
+    </div>
+    <p className="field-feedback" role="status">
+      {finished
+        ? sequence?t('Sequence complete.','Đã xếp đúng thứ tự.'):clue.reveal[locale]
+        : retry?t('Try another drawing.','Hãy thử chọn hình khác.')
+        : sequence?t('In order','Đúng thứ tự')+` ${count}/${goal}`:null}
+    </p>
+    {finished&&<button type="button" className="text" onClick={()=>{setCount(0);setRetry(false)}}>{t('Play again','Chơi lại')}</button>}
+  </section>
 }
